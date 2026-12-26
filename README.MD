@@ -6,7 +6,7 @@ This is a RomFS patch that makes all unobtainable monsters of DQMJ3P available t
 
 Unlike cheats and plugins, this patch should work regardless of other mods, like translations (as long as these other mods don't change or overwrite files from this patch).
 
-The list of synthesis recipes added by this mod can be found [here](https://enignmeman.github.io/DQMJ3P-Custom-monster-synthesis/) (English, French and Italian are supported)
+The list of synthesis recipes added by this mod can be found [here](https://enignmeman.github.io/DQMJ3P-Custom-monster-synthesis/) (English, French and Italian are available)
 
 No AI was used to make this patch.
 
