@@ -1,0 +1,1060 @@
+<head>
+    <style>
+        table{
+            max-width: 100%;
+            display: inline-block;
+            background-color: rgba(255,255,255,0.7)
+        }
+        img{
+            width: inherit;
+            max-width: 100%;
+        }
+        td{
+            text-align: center;
+            vertical-align: middle;
+            border-color: rgb(0, 0, 0);
+        }
+        strong, p{
+            font-size: 1.2em;
+            font-family: "Lato", sans-serif;
+            font-style: bold;
+        }
+        body{
+            text-align: center;
+            background-color: lightblue;
+        }
+    </style>
+    <script>
+        let currentLang = document.URL.split("?lang=")[1] || "en";
+    //définir table des traductions ici
+        let tradTableHeader = {
+            "result_column": {"en":"Result","fr":"Résultat","it":"Risultato"},
+            "synth_column": {"en":"Parents/Grandparents","fr":"Parents/Grand-parents","it":"Genitori/Nonni"},
+        };
+	    let tradTableEntry = {
+            "001": { "en":"Slime", "fr":"Gluant", "it":"Slime" },
+            "002": { "en":"Cruelcumber", "fr":"Concombrageur", "it":"Verdurfante" },
+            "003": { "en":"Sham Hatwitch", "fr":"Chaporc magique", "it":"Capporcello" },
+            "004": { "en":"Jailcat", "fr":"Chagriffeur", "it":"Rigatto" },
+            "005": { "en":"Dracky", "fr":"Vampivol", "it":"Vampistrello" },
+            "006": { "en":"Woebergine", "fr":"Colèrgine", "it":"Malanzana" },
+            "007": { "en":"Orc", "fr":"Orque", "it":"Cinghialorco" },
+            "008": { "en":"Bullfinch", "fr":"Taurapace", "it":"Toro incavolato" },
+            "009": { "en":"Conklave", "fr":"Glanclan", "it":"vegetribù" },
+            "010": { "en":"Soft Serve Spook", "fr":"Ectocrème", "it":"Fantaspuma" },
+            "011": { "en":"Mudraker", "fr":"Fangeux", "it":"melmortifero" },
+            "012": { "en":"Crabid", "fr":"Crabarbare", "it":"Grankiolon" },
+            "013": { "en":"Khalamari Kid", "fr":"Khalamarmot", "it":"Baby piovra" },
+            "014": { "en":"Boring Bug", "fr":"Puce tule", "it":"Zeck" },
+            "015": { "en":"Spiked Hare", "fr":"Lièvrecorne", "it":"Corniglio viola" },
+            "016": { "en":"Ornery Onion", "fr":"Vilpoireau", "it":"Cipollastra" },
+            "017": { "en":"Mitey Oak", "fr":"Pudibébé", "it":"Ghiandolyn" },
+            "018": { "en":"Fromage Fray", "fr":"Affromage Frais", "it":"Formago" },
+            "019": { "en":"Raptile", "fr":"Dragesprit", "it":"Euforettile" },
+            "020": { "en":"Green Scissors", "fr":"Tranchinsecte", "it":"Forbiverdi" },
+            "021": { "en":"Swarmtroop", "fr":"Aggressaim", "it":"Zanzakiller" },
+            "022": { "en":"Bludgerigar", "fr":"Aratétou", "it":"Piccioratto" },
+            "023": { "en":"Bone Bat", "fr":"Chauve-Sour'os", "it":"Teschiostrello" },
+            "024": { "en":"Slime Stack", "fr":"Aggluantin", "it":"Torreslime" },
+            "025": { "en":"Lump Wizard", "fr":"Sorcimol", "it":"Blob bianco" },
+            "026": { "en":"Needleman", "fr":"Voh-Doux", "it":"Pupaspinato" },
+            "027": { "en":"Frightbait", "fr":"Carrelaid", "it":"Spauracchio" },
+            "028": { "en":"Gremlin", "fr":"Gremlin", "it":"Gremlin" },
+            "029": { "en":"Small Fry", "fr":"Souffleux", "it":"Lacertoflamma" },
+            "030": { "en":"Bambooligan", "fr":"Bamboucher", "it":"Soldambù" },
+            "031": { "en":"Muddy Hand", "fr":"Main de boue", "it":"Mano" },
+            "032": { "en":"Great Sabrecub", "fr":"Smilodon de lait", "it":"Baby Grandizanne" },
+            "033": { "en":"Mecha-Mynah", "fr":"Rouage-gorge", "it":"Pettirobot" },
+            "034": { "en":"Hunter Mech", "fr":"Mécachasseur", "it":"Mechacentauro grigio" },
+            "035": { "en":"Guaardvark", "fr":"Kangouffre", "it":"Cangurogna" },
+            "036": { "en":"See Urchin", "fr":"Bigloeil", "it":"Riccio ribelle" },
+            "037": { "en":"Quayhorse", "fr":"Hippocampik", "it":"Gladiatore marino" },
+            "038": { "en":"Deadly Dodo", "fr":"Dododingo", "it":"Dodo mortale" },
+            "039": { "en":"Heal Slime", "fr":"Médigluant", "it":"Dottor Slime" },
+            "040": { "en":"Cactiball", "fr":"Cactueur", "it":"Cactusfera" },
+            "041": { "en":"Napir", "fr":"Torprêtre", "it":"Tapironf" },
+            "042": { "en":"Bubble Slime", "fr":"Gluanbulle", "it":"Bollaslime" },
+            "043": { "en":"Stump Chump", "fr":"Souche-louche", "it":"Ceppo Geppo" },
+            "044": { "en":"Restless Armour", "fr":"Armure errante", "it":"Armatura killer" },
+            "045": { "en":"Platypunk", "fr":"Ornithox", "it":"Ornitorink" },
+            "046": { "en":"Drake Slime", "fr":"Gluancornu", "it":"Minidrago Slime" },
+            "047": { "en":"Dangler Fish", "fr":"Charpirhana", "it":"Multident" },
+            "048": { "en":"Hammerhood", "fr":"Marteleur", "it":"Martellus" },
+            "049": { "en":"Chimaera", "fr":"Chimère", "it":"Chimera" },
+            "050": { "en":"Tigercub", "fr":"Tigreau", "it":"Baby Grandilame" },
+            "051": { "en":"Boppin' Badger", "fr":"Blaireau Bingo", "it":"Kan Kanide" },
+            "052": { "en":"Tuskateer", "fr":"Misamorse", "it":"Zannone marino" },
+            "053": { "en":"Lumbering Lizard", "fr":"Végédragon", "it":"Lucertolegno" },
+            "054": { "en":"Blue Moon", "fr":"Lunetik", "it":"Malunconico" },
+            "055": { "en":"Spitnik", "fr":"Spitnik", "it":"Sole e Soletto" },
+            "056": { "en":"Wooper Trooper", "fr":"Dephamphibien", "it":"Guerreruspo" },
+            "057": { "en":"Ghost", "fr":"Fantôme", "it":"Phantasma" },
+            "058": { "en":"Slimeshroom", "fr":"Champigluant", "it":"Slimpignon" },
+            "059": { "en":"Jargon", "fr":"Saint-berneur", "it":"Jargon" },
+            "060": { "en":"Funghoul", "fr":"Champigoule", "it":"Nauseafungus" },
+            "061": { "en":"Putrefido", "fr":"Putréfido", "it":"Putrefido" },
+            "062": { "en":"Walking Corpse", "fr":"Mort-vivant", "it":"Zombeeh" },
+            "063": { "en":"Mischievous Mole", "fr":"Pataupe", "it":"Cattivalpa" },
+            "064": { "en":"Shell Slime", "fr":"Gluanbulot", "it":"Guscioslime" },
+            "065": { "en":"Dirty Dogu", "fr":"Gris-Gris", "it":"Bambola sporca" },
+            "066": { "en":"Cumaulus", "fr":"Flammulus", "it":"Cumulus" },
+            "067": { "en":"Puffpoise", "fr":"Oursintacé", "it":"Delfino gonfiato" },
+            "068": { "en":"Giant Moth", "fr":"Phalène géante", "it":"Falena gigante" },
+            "069": { "en":"Hades Condor", "fr":"Condor infernal", "it":"Condor blu" },
+            "070": { "en":"Man-o-war", "fr":"Méduse", "it":"Slime chirurgo" },
+            "071": { "en":"Armoured Ant", "fr":"Turbopode", "it":"Scaraduro" },
+            "072": { "en":"Incubus", "fr":"Rêvasseur", "it":"Incubus" },
+            "073": { "en":"Thriller Wave", "fr":"Vague Fatale", "it":"Onda danzante" },
+            "074": { "en":"Grimlin", "fr":"Grimlin", "it":"Gremlino" },
+            "075": { "en":"Loathsome Leek", "fr":"Poiropourri", "it":"Cipollerde" },
+            "076": { "en":"Robber Rabbit", "fr":"Pikassiette", "it":"Ladroniglio" },
+            "077": { "en":"She-Slime", "fr":"Gluante", "it":"Slimetta" },
+            "078": { "en":"Drackolyte", "fr":"Vampivorace", "it":"Vampistrello rosso" },
+            "079": { "en":"Shadow", "fr":"Ombre", "it":"Ombra" },
+            "080": { "en":"Lantern Soldier", "fr":"Bambourrasque", "it":"Soldanterna" },
+            "081": { "en":"Mouldy Slime", "fr":"Acidogluant", "it":"Slimuffito" },
+            "082": { "en":"Hell Conductor", "fr":"Orchestreux", "it":"Direttore dell'Incubo" },
+            "083": { "en":"Bad Egg", "fr":"Grœuf", "it":"Maluovo" },
+            "084": { "en":"Chariot Chappie", "fr":"Hécatombereau", "it":"Carrettiere" },
+            "085": { "en":"Great Sabrecat", "fr":"Smilodon", "it":"Koguar" },
+            "086": { "en":"Fish Rider", "fr":"Poiscalier", "it":"Cavaliere marino" },
+            "087": { "en":"Carnivine", "fr":"Morchidée", "it":"Golopianta" },
+            "088": { "en":"Drag Racer", "fr":"Chargosaure", "it":"Kurridor" },
+            "089": { "en":"Discombombulator", "fr":"Boumbone", "it":"Dirigibilio" },
+            "090": { "en":"Suckling Ocker", "fr":"Octopoupon", "it":"Tentasuga" },
+            "091": { "en":"Teeny Sanguini", "fr":"Sanguini vache", "it":"Sanguinis" },
+            "092": { "en":"Haardvark", "fr":"Kangoumort", "it":"AmleTopo" },
+            "093": { "en":"Skeleton", "fr":"Squelette", "it":"Skeletro" },
+            "094": { "en":"Cyclown", "fr":"Cyclown", "it":"ciclown" },
+            "095": { "en":"Hotbog", "fr":"Tadbou", "it":"Paludifero" },
+            "096": { "en":"Bunicorn", "fr":"Lapicorne", "it":"Corniglio" },
+            "097": { "en":"Wild Boarfish", "fr":"Sanglimer", "it":"Ichtus verde" },
+            "098": { "en":"Rottenweiler", "fr":"Molosse des Tombes", "it":"Marciupo" },
+            "099": { "en":"Golem", "fr":"Golem", "it":"Golem" },
+            "100": { "en":"Dread Squirrel", "fr":"Ecurouge", "it":"Scoiattolo rosso" },
+            "101": { "en":"Green Dragon", "fr":"Dragon vert", "it":"Verdrago" },
+            "102": { "en":"Armoured Wartoise", "fr":"Tortumastok", "it":"Tartaruga samurai" },
+            "103": { "en":"Powie Yowie", "fr":"Yéti yétu", "it":"Yeeteeh" },
+            "104": { "en":"Galbagorba", "fr":"Trisoeil & Gastéropogre", "it":"Galbagorba" },
+            "105": { "en":"Bushy Baby", "fr":"Bébésoufflé", "it":"Bebinsonno" },
+            "106": { "en":"Clockwork Cuckoo", "fr":"Coucou mécanique", "it":"Meccanicucù" },
+            "107": { "en":"Corpse Corporal", "fr":"Macchab", "it":"Cadavercore" },
+            "108": { "en":"Murderous Ray", "fr":"Raie-Pulsive", "it":"mantassassina" },
+            "109": { "en":"Mandrake Major", "fr":"Caporal mandragor", "it":"Mandrago maggiore" },
+            "110": { "en":"Prancing Pillar", "fr":"Pilliémon", "it":"Colonna saltellante" },
+            "111": { "en":"Gargoyle", "fr":"Gargouille", "it":"Gargoyle" },
+            "112": { "en":"Chest Mimic", "fr":"Placarnivore", "it":"Armagghiante" },
+            "113": { "en":"Ba'al Zebub", "fr":"Diablotin", "it":"Ba'al Zebub" },
+            "114": { "en":"Hellbound Horror", "fr":"Ligoterreur", "it":"Incappucciato Incatenato" },
+            "115": { "en":"Squid kid", "fr":"Calmarmouset", "it":"Piccola piovra" },
+            "116": { "en":"Fromage Grey", "fr":"Affromage fort", "it":"Feta Funky" },
+            "117": { "en":"Charmbat", "fr":"Charme-Sour'os", "it":"Teschiostrello rosa" },
+            "118": { "en":"Troll", "fr":"Troll", "it":"Troll" },
+            "119": { "en":"Tortured Soul", "fr":"Âme en peine", "it":"Anima torturata" },
+            "120": { "en":"Dragurn", "fr":"Dragonflé", "it":"Jargon verde" },
+            "121": { "en":"Killer Wave", "fr":"Vague Vorace", "it":"Onda furente" },
+            "122": { "en":"Black Mantis", "fr":"Mante Noire", "it":"Mantide nera" },
+            "123": { "en":"Hat Hamwitch", "fr":"Magicochon", "it":"Cappoporcello" },
+            "124": { "en":"Candy Cat", "fr":"Languochat", "it":"Dolcegatto" },
+            "125": { "en":"Scallop Slime", "fr":"Gluanperlé", "it":"Perla Slime" },
+            "126": { "en":"Kotobukino", "fr":"Pousse de Bambou", "it":"Sacerdambù" },
+            "127": { "en":"Phantaseyes", "fr":"Trompeloeil", "it":"Elefantasio" },
+            "128": { "en":"Buffalo Wing", "fr":"Bovipare", "it":"Toro contrariato" },
+            "129": { "en":"Poison Trill", "fr":"Toxicrèmier", "it":"Urlo Viziato" },
+            "130": { "en":"Polka Dot Dragon", "fr":"Mentalosaure", "it":"Doppeldrago" },
+            "131": { "en":"Cannibox", "fr":"Canniboite", "it":"Cannibaule" },
+            "132": { "en":"Heligator", "fr":"Aligatueur", "it":"Kaiman" },
+            "133": { "en":"Dancing Flame", "fr":"Brûleflamme", "it":"Fiamma danzante" },
+            "134": { "en":"Admirer", "fr":"Viscaire", "it":"Poltigon" },
+            "135": { "en":"Skelegon", "fr":"Dragos", "it":"Skeledrago" },
+            "136": { "en":"Priest Knight", "fr":"Prêtre nocturne", "it":"Crociato Mascherato" },
+            "137": { "en":"Pocus Poppet", "fr":"Talismaboule", "it":"Colonna danzante" },
+            "138": { "en":"Dank Bubble Slime", "fr":"Moisigluant", "it":"Sputo Slime" },
+            "139": { "en":"Spitegeist", "fr":"Esprit cogneur", "it":"Fantaspite" },
+            "140": { "en":"Crabber Dabber Doo", "fr":"Crabject", "it":"Gran Grank" },
+            "141": { "en":"Mortoad", "fr":"Crapouillot", "it":"Rospo blu" },
+            "142": { "en":"Plated Goretoise", "fr":"Tortuterrible", "it":"Tartaruga paziente" },
+            "143": { "en":"Boreal Serpent", "fr":"Serpolaire", "it":"Serpe boreale" },
+            "144": { "en":"Killing Machine Light", "fr":"Mékanoleste", "it":"Mechacentauro ciano" },
+            "145": { "en":"Uonori Devil", "fr":"Sardinelier", "it":"Cavaliere oceanico" },
+            "146": { "en":"Cavorting Column", "fr":"Démonellier", "it":"Colonna danzante" },
+            "147": { "en":"Hocus Chimaera", "fr":"Archimère", "it":"Chimera gialla" },
+            "148": { "en":"Hellbound Hunter", "fr":"Ligotraqueur", "it":"Assassino Crudele" },
+            "149": { "en":"Yellow Sickle", "fr":"Blatturbo", "it":"Falcio Giallo" },
+            "150": { "en":"Stone Golem", "fr":"Golem de pierre", "it":"Golem di pietra" },
+            "151": { "en":"Tortoceratops", "fr":"Tensiocératops", "it":"Tartaculei" },
+            "152": { "en":"Wraithwand", "fr":"Fantôkâne", "it":"Bacchettara" },
+            "153": { "en":"Grudgerigar", "fr":"Perverruche", "it":"Piccioratto negativo" },
+            "154": { "en":"Goregonzolla", "fr":"Affromage Bleu", "it":"Gorgonzolente" },
+            "155": { "en":"Wyrtle", "fr":"Tortugon", "it":"Tartadrago" },
+            "156": { "en":"Dragon Slime", "fr":"Gluandragon", "it":"Dragoslime" },
+            "157": { "en":"Badja", "fr":"Blaireau ninja", "it":"Badja" },
+            "158": { "en":"Brownie", "fr":"Martebrun", "it":"Martellus magnus" },
+            "159": { "en":"Frostburn", "fr":"Brûlegel", "it":"Spirito gelido" },
+            "160": { "en":"Pigmalion", "fr":"Porcimer", "it":"Pescelione" },
+            "161": { "en":"Wharfhorse", "fr":"Pokanpik", "it":"Cavaluccio salino" },
+            "162": { "en":"Fangler", "fr":"Belzebaudroie", "it":"Dentafferrante" },
+            "163": { "en":"Seaslime", "fr":"Gluant marin", "it":"Slime marino" },
+            "164": { "en":"Freezing Fog", "fr":"Brumulus", "it":"Cumulus gelido" },
+            "165": { "en":"Splatypunk", "fr":"Ornitro", "it":"Strambotorinik" },
+            "166": { "en":"Scaraburrower", "fr":"Bousier", "it":"Tunneler" },
+            "167": { "en":"Elder Dragon", "fr":"Dragazon", "it":"Lucertolegno antico" },
+            "168": { "en":"Awebergine", "fr":"Supergine", "it":"Malanzana matura" },
+            "169": { "en":"Maulrus", "fr":"Matamorse", "it":"Trichemazza" },
+            "170": { "en":"Silvapithecus", "fr":"Silvapithèque", "it":"Silvapiteco" },
+            "171": { "en":"Scourgette", "fr":"Secourgette", "it":"Black Veggie" },
+            "172": { "en":"Dark Star", "fr":"Soleil noir", "it":"Stella Oscura" },
+            "173": { "en":"Rotten Egg", "fr":"Monstruœuf", "it":"Ovomarch" },
+            "174": { "en":"Hawk Man", "fr":"Gerfaut", "it":"Falkon" },
+            "175": { "en":"Rockbomb", "fr":"Rochexplosif", "it":"Esplo-sasso" },
+            "176": { "en":"See Angel", "fr":"Miroeil", "it":"Anguella" },
+            "177": { "en":"Mandrake Marauder", "fr":"Soldat mandragor", "it":"Mandragola Assassina" },
+            "178": { "en":"Dark Planet", "fr":"Nouvelle Lune", "it":"Globo Cupo" },
+            "179": { "en":"Gold Golem", "fr":"Golem d'or", "it":"Golem dorato" },
+            "180": { "en":"Fandangow", "fr":"Cactak", "it":"Girocactus" },
+            "181": { "en":"Slime Knight", "fr":"Monte-gluant", "it":"Paladino Slime" },
+            "182": { "en":"Hell Niño", "fr":"Cramulus", "it":"Cumulus infernale" },
+            "183": { "en":"Drakularge", "fr":"Dracularge", "it":"Lardodragon" },
+            "184": { "en":"Blue Minx", "fr":"Bleucureuil", "it":"Scoiattolo mimetizzato" },
+            "185": { "en":"Sweaty Yeti", "fr":"Yéti des sables", "it":"Yeti Yè Yè" },
+            "186": { "en":"Mad Mallard", "fr":"Kanartilleur", "it":"Maradodona" },
+            "187": { "en":"Barracuda", "fr":"Barracuda", "it":"Barracuda" },
+            "188": { "en":"Frizzard", "fr":"Flambeur", "it":"Lacertorosso" },
+            "189": { "en":"Frightening Conductor", "fr":"Chef d'orchestre", "it":"Maestro Malefico" },
+            "190": { "en":"Ham Shamwitch", "fr":"Groin mage", "it":"Malvaporco" },
+            "191": { "en":"Stump Grump", "fr":"Cyclotronc", "it":"Muschio Geppo" },
+            "192": { "en":"Spike Head", "fr":"Pouperdue", "it":"Crestaspina" },
+            "193": { "en":"Morphean Mushroom", "fr":"Champitox", "it":"Violafungus" },
+            "194": { "en":"Nightmare", "fr":"Cauchemars", "it":"Incubos" },
+            "195": { "en":"Zepling", "fr":"Bulledozair", "it":"Zepplino" },
+            "196": { "en":"Boss Troll", "fr":"ChefTroll", "it":"Troll capo" },
+            "197": { "en":"Bony Bat", "fr":"Vampir'os", "it":"Teschiostrello bianco" },
+            "198": { "en":"Minidemon", "fr":"Diablutin", "it":"Minidemone" },
+            "199": { "en":"Hacksaurus", "fr":"Hachosaure", "it":"Asciasauro" },
+            "200": { "en":"Metal Slime", "fr":"Gluant de métal", "it":"Slime metallico" },
+            "201": { "en":"Evil Slime", "fr":"Δ Gluant", "it":"Δ Slime" },
+            "202": { "en":"Evil Chimaera", "fr":"Δ Chimère", "it":"Δ Chimera" },
+            "203": { "en":"Evil Crabid", "fr":"Δ Crabarbare", "it":"Δ Grankiolon" },
+            "204": { "en":"Evil Blue Moon", "fr":"Δ Lunetik", "it":"Δ Malunconico" },
+            "205": { "en":"Evil Tuskateer", "fr":"Δ Misamorse", "it":"Δ Zannone" },
+            "206": { "en":"Evil Lumbering Lizard", "fr":"Δ Végédragon", "it":"Δ Lucertolegno" },
+            "207": { "en":"Face Invader", "fr":"Obstructueur", "it":"Vultzann" },
+            "208": { "en":"Metal Dragon", "fr":"Dragon de métal", "it":"Metaldragone" },
+            "209": { "en":"Mushroom Mage", "fr":"Champimage", "it":"Magofungo" },
+            "210": { "en":"Demon Cloud", "fr":"Statikus", "it":"Nuvola Demoniaca" },
+            "211": { "en":"King Slime", "fr":"Roi Gluant", "it":"Re Slime" },
+            "212": { "en":"Metal Pearl", "fr":"Perle d'Acier", "it":"Vongoslime" },
+            "213": { "en":"Spinchilla", "fr":"Glacyclown", "it":"Wilfredd" },
+            "214": { "en":"Drakenstein", "fr":"Dragon Zombie", "it":"Dracofranken" },
+            "215": { "en":"Terror Tabby", "fr":"Chacripant", "it":"Rigatto giallo" },
+            "216": { "en":"24-carrot Bunicorn", "fr":"Lapicorne d'or", "it":"Corniglio dorato" },
+            "217": { "en":"Mad Mole", "fr":"Taupelle", "it":"Malvagialpa" },
+            "218": { "en":"Elemental Pair", "fr":"Pyrophage & Briseglace", "it":"Coppia Elementale" },
+            "219": { "en":"Ultraviolent Ray", "fr":"Massacraie", "it":"Manta Violenta" },
+            "220": { "en":"Tundragster", "fr":"Toundragon", "it":"Gangamba gelido" },
+            "221": { "en":"Angel Slime", "fr":"Gluangélique", "it":"Slime angelico" },
+            "222": { "en":"Healium Balloon", "fr":"Fantômélium", "it":"Elio Curativo" },
+            "223": { "en":"Slimecicle", "fr":"Stalagluant", "it":"Ghiaccioslime" },
+            "224": { "en":"Red Pudding", "fr":"Fantilly", "it":"Occhigelato" },
+            "225": { "en":"Crack-Billed Platypunk", "fr":"Ornicryo", "it":"Ornitorink negativo" },
+            "226": { "en":"Liege Lizard", "fr":"Lézard suzerain", "it":"Dragobarbaro" },
+            "227": { "en":"Picuda", "fr":"Brochétrangleur", "it":"Barracuda" },
+            "228": { "en":"Cyclops", "fr":"Cyclope", "it":"Ciclope" },
+            "229": { "en":"Corrupt Carter", "fr":"Charretier blindé", "it":"Corriere Corrotto" },
+            "230": { "en":"Glacial Golem", "fr":"Golem de glace", "it":"Golem di Ghiaccio" },
+            "231": { "en":"Infernal Armour", "fr":"Armure infernale", "it":"Armatura Infernale" },
+            "232": { "en":"Darkodile", "fr":"Gorecodile", "it":"Kaiman nero" },
+            "233": { "en":"Living Statue", "fr":"Statue vivante", "it":"Statua vivente" },
+            "234": { "en":"Bamboo Bopper", "fr":"Catabambou", "it":"Bambùmino" },
+            "235": { "en":"War Gryphon", "fr":"Griffon de guerre", "it":"Grifone da guerra" },
+            "236": { "en":"Mandragore", "fr":"Mandragore", "it":"Mandragora" },
+            "237": { "en":"King She-slime", "fr":"Princesse Gluante", "it":"Regina Slime" },
+            "238": { "en":"Sham Hamwitch", "fr":"Jambonnet", "it":"Tuborcellino" },
+            "239": { "en":"Hellbound Hair-raiser", "fr":"Ligotonnerre", "it":"Tuono Fragoroso" },
+            "240": { "en":"Axolhotl", "fr":"Ardamphibien", "it":"Axolhotl" },
+            "241": { "en":"Mother Ocker", "fr":"Octopoulpe", "it":"Tentamadre" },
+            "242": { "en":"Goregoyle", "fr":"Condor de pierre", "it":"Vergoyle" },
+            "243": { "en":"Terrorhawk", "fr":"Épirevier", "it":"Falcorror" },
+            "244": { "en":"Devilmoth", "fr":"Phalène à venin", "it":"Diavofalena" },
+            "245": { "en":"Orc King", "fr":"Roi orque", "it":"Cinghialorco blu" },
+            "246": { "en":"Metal Dragon Slime", "fr":"Gluandragon de métal", "it":"Metaldrago Slime" },
+            "247": { "en":"Bloody Hand", "fr":"Main sanglante", "it":"Mano insanguinata" },
+            "248": { "en":"Ripped Rabbit", "fr":"Pika Furieux", "it":"Lepredone" },
+            "249": { "en":"King Squid", "fr":"Calmaroi", "it":"Piovra regina" },
+            "250": { "en":"Robo-Robin", "fr":"Engrenoiseau", "it":"Pettirobot verde" },
+            "251": { "en":"Cureslime", "fr":"Guérigluant", "it":"Curaslime" },
+            "252": { "en":"Tantamount", "fr":"Tempétalon", "it":"Tanamount" },
+            "253": { "en":"Fluffy Fur", "fr":"Doubébé", "it":"Pelosino" },
+            "254": { "en":"Lump Shaman", "fr":"Magimol", "it":"Blob rosa" },
+            "255": { "en":"Silhouette", "fr":"Revenant", "it":"Silhouette" },
+            "256": { "en":"Pink Sanguini", "fr":"Sanguini rose", "it":"Sanguonicum" },
+            "257": { "en":"Wight Priest", "fr":"Prêtre maudit", "it":"Sacerdote Lich" },
+            "258": { "en":"Ghoul", "fr":"Goule", "it":"Ghoul" },
+            "259": { "en":"Naumannborg", "fr":"Guerrier d'Ivoire", "it":"Elefancione" },
+            "260": { "en":"Snooty Slime Knight", "fr":"Monte-gluarrogant", "it":"Re di Cuori" },
+            "261": { "en":"Revaulting Horse", "fr":"Léthalon", "it":"Centaurus" },
+            "262": { "en":"Imp", "fr":"Bébévil", "it":"Diavoletto" },
+            "263": { "en":"Tuffpoise", "fr":"Corauphin", "it":"Delfino pompato" },
+            "264": { "en":"Pandora's Chest", "fr":"Armoire du Néant", "it":"Armadio di Pandora" },
+            "265": { "en":"Hiptile", "fr":"Posidragon", "it":"spensierettile" },
+            "266": { "en":"King Crab", "fr":"Crabsolutiste", "it":"Re Grankiolon" },
+            "267": { "en":"Striking Sabrecat", "fr":"Smilodon Aggressif", "it":"Koguar rosa" },
+            "268": { "en":"Ethereal Serpent", "fr":"Serpenlair", "it":"Serpe eterea" },
+            "269": { "en":"Bomboulder", "fr":"Vulcanobombe", "it":"Masso rosso" },
+            "270": { "en":"Scuttle Slime", "fr":"Magmagluant", "it":"Carboslime" },
+            "271": { "en":"Live Lava", "fr":"Brûlave", "it":"Melma bollente" },
+            "272": { "en":"Dread Dragon", "fr":"Dragon rouge", "it":"Porpordrago" },
+            "273": { "en":"Night Clubber", "fr":"Bastonnier", "it":"Randellatore notturno" },
+            "274": { "en":"Drackmage", "fr":"Vampimage", "it":"Verdestrello" },
+            "275": { "en":"Metal Truffle Slime", "fr":"Pourrigluant", "it":"Slime mercurio" },
+            "276": { "en":"Ewwnicorn", "fr":"Cornefolle", "it":"Lunicorno" },
+            "277": { "en":"Sand Wave", "fr":"Vaguesable", "it":"Sabbionda" },
+            "278": { "en":"Green Glow", "fr":"Brûleplasma", "it":"Fatuo verde" },
+            "279": { "en":"Cosmic Chimaera", "fr":"Chimère cosmique", "it":"Chimera cosmica" },
+            "280": { "en":"Snowy Sanguini", "fr":"Sanguini pâle", "it":"Sanguinis delle nevi" },
+            "281": { "en":"Sizzard", "fr":"Crâmeur", "it":"Lacertofatua" },
+            "282": { "en":"Whirly Girly", "fr":"Typhonphonphon", "it":"Turbirosa" },
+            "283": { "en":"Slime Sisters", "fr":"Aggluantine", "it":"Torreslime rosa" },
+            "284": { "en":"Terrorceratops", "fr":"Torducératops", "it":"TirannoceratMunchie" },
+            "285": { "en":"Balhib", "fr":"Phix", "it":"Centopetra" },
+            "286": { "en":"Mandrake Marshal", "fr":"Général mandragor", "it":"Mandragola soldato" },
+            "287": { "en":"Magma Madness", "fr":"Chaoplasma", "it":"Bolla di magma" },
+            "288": { "en":"Gold Slime", "fr":"Gluant d'or", "it":"Slime dorato" },
+            "289": { "en":"Rainbow Fromage", "fr":"Affromage Peintre", "it":"Formarcobaleno" },
+            "290": { "en":"Evil She-slime", "fr":"Δ Gluante", "it":"Δ Slimetta" },
+            "291": { "en":"Evil Spike Head", "fr":"Δ Pouperdue", "it":"Δ Crestaspina" },
+            "292": { "en":"Evil Wiggly", "fr":"Vercule corrompu", "it":"Δ Vermex corrotto" },
+            "293": { "en":"Robbin' 'ood", "fr":"Robin des Bois", "it":"Kandar il Vichingo" },
+            "294": { "en":"Alefgardian Conklave", "fr":"Héros d'Alefgard", "it":"Conclavio" },
+            "295": { "en":"Aliahanian Conklave", "fr":"Héros d'Aliahan", "it":"Conclavio III" },
+            "296": { "en":"Zenithian Conklave", "fr":"Héros Zenithiens", "it":"Conclavio IV" },
+            "297": { "en":"Lethal Armour", "fr":"Armure fatale", "it":"Armatura letale" },
+            "298": { "en":"Stout Troll", "fr":"Gigatroll", "it":"Troll campione" },
+            "299": { "en":"Bullion", "fr":"Mygalion", "it":"Corleone" },
+            "300": { "en":"Snowbird", "fr":"Rapaglace", "it":"Gelatile" },
+            "301": { "en":"Garuda", "fr":"Faucondor", "it":"Garuda" },
+            "302": { "en":"Metal Slime Knight", "fr":"Monte-gluant de métal", "it":"Cavaliere Slime" },
+            "303": { "en":"Evil Ganesha", "fr":"Titan d'Ivoire", "it":"Ganesh" },
+            "304": { "en":"Killer Moth", "fr":"Phalène tueuse", "it":"Falena assassina" },
+            "305": { "en":"Envoy of Yama", "fr":"Spiritueur", "it":"Inviato di Enma" },
+            "306": { "en":"Eyevory Tusk-Tusk", "fr":"Stigmammouth", "it":"Pachidermico" },
+            "307": { "en":"Solaris", "fr":"Solaris", "it":"Solaris" },
+            "308": { "en":"Squidzilla", "fr":"Géancornet", "it":"Totanok" },
+            "309": { "en":"Bamboozler", "fr":"Bamboucher", "it":"Soldamburlecchino" },
+            "310": { "en":"Dark Sabrecub", "fr":"Smilodon de lait noir", "it":"Baby Grandizzanne nero" },
+            "311": { "en":"Archdemon", "fr":"Archidémon", "it":"Arcidemone" },
+            "312": { "en":"Tyrannoceratops", "fr":"Tyrannocératops", "it":"Triceragrigio" },
+            "313": { "en":"Dreadstaff", "fr":"Spectrokane", "it":"Bastone del Terrore" },
+            "314": { "en":"Golden Globe", "fr":"Cactuor", "it":"Cactusfera Dorata" },
+            "315": { "en":"Crocodog", "fr":"Caïmonstre", "it":"Kaiman rosso" },
+            "316": { "en":"Bulldozer", "fr":"Ronflicorne", "it":"Bulldozer" },
+            "317": { "en":"Amodeus", "fr":"Amodéus", "it":"Amodeus" },
+            "318": { "en":"King Cureslime", "fr":"Roi Guérigluant", "it":"Re Curaslime" },
+            "319": { "en":"Mandrake Monarch", "fr":"Commandragor", "it":"Mandragola capo" },
+            "320": { "en":"Firebird", "fr":"Aiglefeu", "it":"Penna di fuoco" },
+            "321": { "en":"Dread Herring", "fr":"Vampirhana", "it":"Aringa tetra" },
+            "322": { "en":"Gracolyte", "fr":"Poisséidon", "it":"Gracolito" },
+            "323": { "en":"Killing Machine", "fr":"Machine à tuer", "it":"Mechacentauro" },
+            "324": { "en":"Bone Baron", "fr":"Baron d'Os", "it":"Baron Skeletro" },
+            "325": { "en":"Royal Reptile", "fr":"Reptile royal", "it":"Drago reale" },
+            "326": { "en":"Metal Angel", "fr":"Ange de métal", "it":"Angelslime metallico" },
+            "327": { "en":"Moosifer", "fr":"Belzébik", "it":"Basettos" },
+            "328": { "en":"Metal Medley", "fr":"Métaggluantin", "it":"Torreslime metallico" },
+            "329": { "en":"Expload", "fr":"Croartilleur", "it":"Rospone" },
+            "330": { "en":"Mythsteed", "fr":"Cornacérée", "it":"Unicarne" },
+            "331": { "en":"Fire Ball", "fr":"Mécamoineau", "it":"Fenice costrutta" },
+            "332": { "en":"Masqueraider", "fr":"Destructueur", "it":"Acchiappanferno" },
+            "333": { "en":"Übergine", "fr":"Übergine", "it":"Uberzina" },
+            "334": { "en":"Giga Clubber", "fr":"Géant des Enfers", "it":"Randellone Rosso" },
+            "335": { "en":"Disfigurine", "fr":"Tricotueur", "it":"Malpupazzo" },
+            "336": { "en":"Kaleidocat", "fr":"Chaquarelle", "it":"Primatto" },
+            "337": { "en":"Drakulard", "fr":"Draculard", "it":"Draku Lard" },
+            "338": { "en":"Lleviathan", "fr":"Moby Pick", "it":"Baleviatan" },
+            "339": { "en":"Snaily Tail", "fr":"Eccurose", "it":"Codattolo" },
+            "340": { "en":"Liquid Metal Slime", "fr":"Gluant de mercure", "it":"Metaliquislime" },
+            "341": { "en":"War-rus", "fr":"Toréamorse", "it":"Trichecottero" },
+            "342": { "en":"Perky Pelican", "fr":"Pélikosaure", "it":"Pellicanordo" },
+            "343": { "en":"Mosquito Gnat", "fr":"Crikopode", "it":"Zanzarillo" },
+            "344": { "en":"Lump Mage", "fr":"Grumol", "it":"Blob magico" },
+            "345": { "en":"Flying Corpse", "fr":"Vampire Funèbre", "it":"Teschiostrellato" },
+            "346": { "en":"Golden Pearl", "fr":"Gluant Précieux", "it":"Vondoslime dorato" },
+            "347": { "en":"Gigantes", "fr":"Géant", "it":"Gigante" },
+            "348": { "en":"Psycho Master", "fr":"Psychoprêtre", "it":"Crociato Psicotico" },
+            "349": { "en":"Bling Badger", "fr":"Blaireau bling", "it":"Badja dorato" },
+            "350": { "en":"Brimstone Bulb", "fr":"Monstropoiro", "it":"Raparapace" },
+            "351": { "en":"Mangler Fish", "fr":"Carnivabysse", "it":"Sbranatore" },
+            "352": { "en":"Gryphon", "fr":"Griffon", "it":"Grifone" },
+            "353": { "en":"Necromancer", "fr":"Nécromancien", "it":"Necromante" },
+            "354": { "en":"Skeleton Soldier", "fr":"Soldat squelette", "it":"Soldaskeletro" },
+            "355": { "en":"Platypunk the Sage", "fr":"Ornithécaille", "it":"Ornitorink Scholar" },
+            "356": { "en":"Bilhaw", "fr":"Chiron", "it":"Grifotauro" },
+            "357": { "en":"Bad Hare", "fr":"Pikanaille", "it":"Conigliaccio" },
+            "358": { "en":"Twisted Torch", "fr":"Fondatueur", "it":"Colonnata" },
+            "359": { "en":"Paralakeet", "fr":"Paralycatoès", "it":"Pappalizzante" },
+            "360": { "en":"Type G0", "fr":"Type G0", "it":"Mechacentauro rosso" },
+            "361": { "en":"Venus Guytrap", "fr":"Dionéneuse", "it":"Erbarnivora" },
+            "362": { "en":"Batmandrill", "fr":"Vamprimate", "it":"Mandrillpiteco" },
+            "363": { "en":"Incineraytor", "fr":"Incinéraiteur", "it":"Mantassassina rosa" },
+            "364": { "en":"Poison Petey", "fr":"Spectrosphère", "it":"Bolla Immondizia" },
+            "365": { "en":"Bullmustiff", "fr":"Macchabot", "it":"Mastibue" },
+            "366": { "en":"Sasquash", "fr":"Primatraque", "it":"Sascuaccio" },
+            "367": { "en":"Grinade", "fr":"Scorictus", "it":"Granata Ghignosa" },
+            "368": { "en":"Strangler Fish", "fr":"Saumonstre", "it":"Piragnano" },
+            "369": { "en":"Dark Hare", "fr":"Lapicorne Royal", "it":"Corniglio oscuro" },
+            "370": { "en":"Mars Face", "fr":"Lune de sang", "it":"Marteriato" },
+            "371": { "en":"Genie Sanguini", "fr":"Sanguini irisé", "it":"Sanguinigenio" },
+            "372": { "en":"Metal Healie", "fr":"Metalocto", "it":"Dottor Slime metallico" },
+            "373": { "en":"Fightgeist", "fr":"Esprit tapeur", "it":"Spirito combattivo" },
+            "374": { "en":"Li'l Whizzer", "fr":"Grand Ballon", "it":"Frizzettino" },
+            "375": { "en":"Leon Bubro", "fr":"Malionfique", "it":"Leone alato" },
+            "376": { "en":"Stone Guardian", "fr":"Gardien de pierre", "it":"Guardiano di pietra" },
+            "377": { "en":"Rainbow Scissor", "fr":"Guerrinsecte", "it":"Forbicolor" },
+            "378": { "en":"Buntzenberner", "fr":"Obscureflamme", "it":"Fiametista" },
+            "379": { "en":"Leaf Spirit", "fr":"Esprit Sylvestre", "it":"Foglietto" },
+            "380": { "en":"Mimic", "fr":"Imitapeur", "it":"Skringo dentato" },
+            "381": { "en":"Evil Hocus Chimaera", "fr":"Δ Archimère", "it":"Δ Chimera gialla" },
+            "382": { "en":"Evil Crabber Dabber Doo", "fr":"Δ Crabject", "it":"Δ Gran Grank" },
+            "383": { "en":"Evil Metal Slime", "fr":"Δ Gluant de métal", "it":"Δ Slime metallico" },
+            "384": { "en":"Evil Terrorhawk", "fr":"Δ Épirevier", "it":"Δ Falcorror" },
+            "385": { "en":"Evil Elder Dragon", "fr":"Δ Dragazon", "it":"Δ Lucertolegno antico" },
+            "386": { "en":"Evil Dark Planet", "fr":"Δ Nouvelle lune", "it":"Δ Globo Cupo" },
+            "387": { "en":"Evil Maulrus", "fr":"Δ Matamorse", "it":"Δ Trichemazza" },
+            "388": { "en":"Slider Kids", "fr":"Minislurps", "it":"duo Slider" },
+            "389": { "en":"Rebjørn", "fr":"Renhé", "it":"Ri-Wasen" },
+            "390": { "en":"Starkers", "fr":"Starky", "it":"Mini Estark" },
+            "391": { "en":"Zoma's Devil", "fr":"Disciple de Zoma", "it":"Mini Zoma" },
+            "392": { "en":"Kon", "fr":"Faras le cavalier", "it":"Cavalliere" },
+            "393": { "en":"Slon", "fr":"Roukh la tour", "it":"Strisciotto" },
+            "394": { "en":"Visor Kaiser", "fr":"Dévastatueur", "it":"Acchiappanfenco" },
+            "395": { "en":"Urubea Genie Soldier", "fr":"Soldat d'Urubéa", "it":"Totem di Urubea" },
+            "396": { "en":"Tentacular", "fr":"Tentapieuvre", "it":"Tentaculus" },
+            "397": { "en":"Earthwyrm", "fr":"Empereur Reptilien", "it":"Dragoscuro" },
+            "398": { "en":"Spiked Club", "fr":"Martepointe", "it":"Randellus" },
+            "399": { "en":"Elephant King", "fr":"Olyphan", "it":"Re degli elefanti" },
+            "400": { "en":"Axesaurus", "fr":"Eskintosaure", "it":"Accettasauro" },
+            "401": { "en":"Ironclad Wartoise", "fr":"Tortuféroce", "it":"Tartaruga ninja" },
+            "402": { "en":"Demon Overlord", "fr":"Super Diablobscur", "it":"Signore dei Demoni" },
+            "403": { "en":"Shipwrecker", "fr":"Aqueux", "it":"Melmamare" },
+            "404": { "en":"Chopping Machine", "fr":"Mécassassin", "it":"Mechacentauro verde" },
+            "405": { "en":"Little Wyvern", "fr":"Miniroignon", "it":"Lacertolerde" },
+            "406": { "en":"Ori Column", "fr":"Anticolone", "it":"Colonna di Rame" },
+            "407": { "en":"Handsome Crab", "fr":"Crabat-joie", "it":"Grankiolon blu" },
+            "408": { "en":"Wyrtoise", "fr":"Dracarapace", "it":"Dragoruga" },
+            "409": { "en":"Ice Bomber", "fr":"Coléopode", "it":"Scarabiglio" },
+            "410": { "en":"Blastoad", "fr":"Crapoxique", "it":"Rospaccio" },
+            "411": { "en":"Great Ridon", "fr":"Cavalier Spectral", "it":"Cavaliere Notturno" },
+            "412": { "en":"Darkonium Slime", "fr":"Gluant ténérium", "it":"Slime Darkonium" },
+            "413": { "en":"Volcano Elder", "fr":"Fânosaure", "it":"Lucertoscuro antico" },
+            "414": { "en":"Black Goyle", "fr":"Rêvaigle", "it":"Goyle oscuro" },
+            "415": { "en":"Guardian of the Dark Tree", "fr":"Gardien des bosquets", "it":"Spirito di Legnotetro" },
+            "416": { "en":"Evil Sorcerer", "fr":"Sorcier maléfique", "it":"Crociato Mistico" },
+            "417": { "en":"Mammon", "fr":"Ectoplasphère", "it":"Mammon" },
+            "418": { "en":"Black Groom", "fr":"Ombre des Titans", "it":"Sposo del Destino" },
+            "419": { "en":"Loss Leader", "fr":"Gouvernator", "it":"Demone puro" },
+            "420": { "en":"Pudgedevil", "fr":"Grodémon", "it":"Diavobeso" },
+            "421": { "en":"Baramonster", "fr":"Baramonstre", "it":"Mostradramos" },
+            "422": { "en":"Dark Sabrecat", "fr":"Smilodon noir", "it":"Koguar nero" },
+            "423": { "en":"Maniacal Mole", "fr":"Taupe-Toc", "it":"Rossotalpa" },
+            "424": { "en":"Dark Skeleton", "fr":"Squelette noir", "it":"Skeletro oscuro" },
+            "425": { "en":"Jamirus", "fr":"Jamirus", "it":"Jamirus" },
+            "426": { "en":"Dragon Zombie", "fr":"Drakenstein", "it":"Skeledrago zombie" },
+            "427": { "en":"Blue Dragon", "fr":"Dragon bleu", "it":"Drago Indaco" },
+            "428": { "en":"Purrgatroyd", "fr":"Liberio", "it":"Fusatronic" },
+            "429": { "en":"Captain Drago", "fr":"Dragon du Bonheur", "it":"Salamantile" },
+            "430": { "en":"Gracos", "fr":"Gracos", "it":"Gracos" },
+            "431": { "en":"Equinox", "fr":"Équinocte", "it":"Equinox" },
+            "432": { "en":"Trikaceratops", "fr":"Mégacératops", "it":"Tricerarosso" },
+            "433": { "en":"Silverine", "fr":"Argentin", "it":"Barone Sacro" },
+            "434": { "en":"Terror Troll", "fr":"Troll à trouille", "it":"Troll terrificante" },
+            "435": { "en":"Drackyma", "fr":"Vampivolle", "it":"Vampistrello giallo" },
+            "436": { "en":"Double Hitter", "fr":"Capuchydre & Cabochogre", "it":"Colpista Doppio" },
+            "437": { "en":"Gem Jamboree", "fr":"Aggluandor", "it":"Torreslime dorato" },
+            "438": { "en":"Dragstar", "fr":"Tyranèbrosaure", "it":"Tirannoscuro" },
+            "439": { "en":"Prism Peacock", "fr":"Dark-en-ciel", "it":"Pavone prismatico" },
+            "440": { "en":"Drakulurch", "fr":"Draculourd", "it":"Draku Lard porpora" },
+            "441": { "en":"Emerald Demon", "fr":"Démon d'Emeraude", "it":"Smeraldone" },
+            "442": { "en":"Balzack", "fr":"Dickenz", "it":"Balzack" },
+            "443": { "en":"Bone Idol", "fr":"Crâne de Chauve", "it":"Caposs" },
+            "444": { "en":"Gold Angel", "fr":"Ange d'Or", "it":"Angelslime dorato" },
+            "445": { "en":"Bobonga", "fr":"Cobonga", "it":"Jargon rosa" },
+            "446": { "en":"Lumberin' Jack", "fr":"Zombaveux", "it":"Zombeeh rosa" },
+            "447": { "en":"Lunar Chimaera", "fr":"Chimère lunaire", "it":"Chimera lunare" },
+            "448": { "en":"Mechan-o'-wyrm", "fr":"Mécadragon", "it":"Mechadrago" },
+            "449": { "en":"Metal King Slime", "fr":"Roi gluant de métal", "it":"Re Metalslime" },
+            "450": { "en":"Great Dragon", "fr":"Grand dragon", "it":"Gigadragone" },
+            "451": { "en":"Queen Ferz", "fr":"Ferz la Reine", "it":"Gigantessa" },
+            "452": { "en":"Hybird", "fr":"Pandépervier", "it":"Ibritile" },
+            "453": { "en":"Royal Armoir", "fr":"Penderie Maudite", "it":"Armadio Reale" },
+            "454": { "en":"Wight King", "fr":"Roi maudit", "it":"Druido supremo" },
+            "455": { "en":"Gripevine", "fr":"Dangerose", "it":"Fiore della morte" },
+            "456": { "en":"Barbatos", "fr":"Barbatos", "it":"Barbatos" },
+            "457": { "en":"Orochi", "fr":"Hydre", "it":"Orochi" },
+            "458": { "en":"Léon", "fr":"Lord Lionel", "it":"Léon" },
+            "459": { "en":"Goreham-Hogg", "fr":"Mac-Assin", "it":"Generale Soinos" },
+            "460": { "en":"Hootingham-Gore", "fr":"Mac-Hulotte", "it":"Generale Gufus" },
+            "461": { "en":"Goresby-Purrvis", "fr":"Mac-Léo", "it":"Generale Pardus" },
+            "462": { "en":"Conkettes", "fr":"Batagland", "it":"Minitribù" },
+            "463": { "en":"Evil Liege Lizard", "fr":"Δ Lézard suzerain", "it":"Δ Dragobarbaro" },
+            "464": { "en":"Evil King Squid", "fr":"Δ Calmaroi", "it":"Δ Piovra regina" },
+            "465": { "en":"Evil Disfigurine", "fr":"Δ Tricotueur", "it":"Δ Malpupazzo" },
+            "466": { "en":"Evil Skelegon", "fr":"Δ Dragos", "it":"Δ Skeledrago" },
+            "467": { "en":"Evil Cosmic Chimaera", "fr":"Δ Chimère cosmique", "it":"Δ Chimera cosmica" },
+            "468": { "en":"Evil King Crab", "fr":"Δ Crabsolutiste", "it":"Δ Re Grankiolon" },
+            "469": { "en":"Evil Gigantes", "fr":"Δ Géant", "it":"Δ Gigante" },
+            "470": { "en":"Evil Metal Dragon", "fr":"Δ Dragon de métal", "it":"Δ Metaldragone" },
+            "471": { "en":"Evil Prism Peacock", "fr":"Δ Dark-en-ciel", "it":"Δ Pavone prismatico" },
+            "472": { "en":"Evil Volcano Elder", "fr":"Δ Fânosaure", "it":"Δ Lucertoscuro antico" },
+            "473": { "en":"Evil Mars Face", "fr":"Δ Lune de sang", "it":"Δ Marteriato" },
+            "474": { "en":"Evil War-rus", "fr":"Δ Toréamorse", "it":"Δ Trichecottero" },
+            "475": { "en":"Evil Tentacular", "fr":"Δ Tentapieuvre", "it":"Δ Tentaculus" },
+            "476": { "en":"Trodainian Conklave", "fr":"Héros Trodiens", "it":"Conclavio sacro" },
+            "477": { "en":"Slime Gang", "fr":"Gang de Gluants", "it":"Famiglia Slime" },
+            "478": { "en":"Sublime Slime", "fr":"Gluant Premium", "it":"Slime Raro" },
+            "479": { "en":"Ultra Slime", "fr":"Superslurp", "it":"Ultra Slime" },
+            "480": { "en":"Nemeslime", "fr":"Nemeslurp", "it":"Slime Nemo" },
+            "481": { "en":"Slider Girl", "fr":"Slurpgirl", "it":"Ragazza Slider" },
+            "482": { "en":"Don Mole", "fr":"Mister Taupe", "it":"Don Mole" },
+            "483": { "en":"Stormsgate Citadel", "fr":"Typhonia", "it":"Forte di Nadiria" },
+            "484": { "en":"Master CPU Q484", "fr":"Terminal Q484", "it":"Q484" },
+            "485": { "en":"Fledgling Incarnus", "fr":"Bête Sacrée", "it":"Profeta Incarnus" },
+            "486": { "en":"Tiko", "fr":"Tiko", "it":"Tiko" },
+            "487": { "en":"Kukri", "fr":"Kukuri", "it":"Krilly" },
+            "488": { "en":"Elder Pipit", "fr":"Doyen Pipit", "it":"Pipetto Anziano" },
+            "489": { "en":"Leokid", "fr":"Lionyxeau", "it":"Leonix" },
+            "490": { "en":"Wulfspade", "fr":"Apik", "it":"Lupicche" },
+            "491": { "en":"Windeo", "fr":"Akuin", "it":"Tigrento" },
+            "492": { "en":"Hawkhart", "fr":"Akoeur", "it":"Cuordifalco" },
+            "493": { "en":"Freshia", "fr":"Ashop", "it":"Gufiamma" },
+            "494": { "en":"Cluboon", "fr":"Atrèfle", "it":"Fiorango" },
+            "495": { "en":"Ackle", "fr":"Arida", "it":"Acquga" },
+            "496": { "en":"Diamagon", "fr":"Akaro", "it":"Quadrago" },
+            "497": { "en":"Gaogaya", "fr":"Atowa", "it":"Terrorso" },
+            "498": { "en":"Gem Slime", "fr":"Gluandor", "it":"Prezioslime" },
+            "499": { "en":"Pandora's Box", "fr":"Boîte de Pandore", "it":"Skrigno a molla" },
+            "500": { "en":"Halberdsaurus", "fr":"Tyrantosaure", "it":"Tomahawk Rex" },
+            "501": { "en":"Bird of Terrordise", "fr":"Oiseau du peuradis", "it":"Uccello del terroriso" },
+            "502": { "en":"Remote", "fr":"Yeti d'Or", "it":"Grido giallo" },
+            "503": { "en":"Stale Whale", "fr":"Léviathon", "it":"Balenaccia" },
+            "504": { "en":"Mandrake Murderer", "fr":"Assassin Mandragor", "it":"Mandragola maestra" },
+            "505": { "en":"Harmachis", "fr":"Hachiron", "it":"Astaroth" },
+            "506": { "en":"Wonder Wyrtle", "fr":"Tortugondor", "it":"Dragoruga dorato" },
+            "507": { "en":"Dark Brownie", "fr":"Encapuchenoir", "it":"Randellus magnus" },
+            "508": { "en":"Guard Master", "fr":"Machine à exterminer", "it":"Robocentauro" },
+            "509": { "en":"Gracos V", "fr":"Gracos V", "it":"Gracos rosa" },
+            "510": { "en":"Gelbatross", "fr":"Albatroce", "it":"Gallatros" },
+            "511": { "en":"Dark Moth", "fr":"Phalène noire", "it":"Falena Oscura" },
+            "512": { "en":"Sooty Sanguini", "fr":"Sanguini Céleste", "it":"Sanguinis Oscuro" },
+            "513": { "en":"Sacred Silver Haardvark", "fr":"Kangoufou", "it":"Amlergento" },
+            "514": { "en":"Mucky Eddy", "fr":"Sphere d'Âme", "it":"Bolla sporca" },
+            "515": { "en":"Orc Chieftain", "fr":"Orque en chef", "it":"Caporco" },
+            "516": { "en":"Elysium Bird", "fr":"Rapacerre", "it":"Condor cremisi" },
+            "517": { "en":"Schwarzchuld", "fr":"Armure du Néant", "it":"Armatura Infetta" },
+            "518": { "en":"Emperor Slime", "fr":"Sultan gluant", "it":"Slime Imperatore" },
+            "519": { "en":"Dark Nebulus", "fr":"Dragon d'Ébonite", "it":"Nebulosa Oscura" },
+            "520": { "en":"Gaia Dragon", "fr":"Dragon de Gaïa", "it":"Drago terrestre" },
+            "521": { "en":"Gladiator Troll", "fr":"Troll Gladiateur", "it":"Trollciopatico" },
+            "522": { "en":"Cursed Rock", "fr":"Roche Maudite", "it":"Rullo Buffone" },
+            "523": { "en":"Bones of Baramos", "fr":"Os de Baramos", "it":"Ossa di Padramos" },
+            "524": { "en":"Dark Golem", "fr":"Golen d'obsidienne", "it":"Carbolem" },
+            "525": { "en":"Black Dragon", "fr":"Dragon noir", "it":"Dragone nero" },
+            "526": { "en":"Pruslas", "fr":"Pruslas", "it":"Pruslas" },
+            "527": { "en":"Poseidon", "fr":"Poseidon", "it":"Poseidone" },
+            "528": { "en":"Dragster", "fr":"Volcanosaure", "it":"Inferno Giurassico" },
+            "529": { "en":"Godsteed", "fr":"Impur-sang", "it":"Destriero divino" },
+            "530": { "en":"Scroll Mannequin", "fr":"Parchemannequin", "it":"Punto rosso" },
+            "531": { "en":"Demon-at-arms", "fr":"Shivattak", "it":"Demone multimani" },
+            "532": { "en":"Crowgre", "fr":"Chantak", "it":"Dragoltoio" },
+            "533": { "en":"Lil' Tyke", "fr":"Fils du Diable", "it":"Satanino" },
+            "534": { "en":"Shadow Noble", "fr":"Duc d'Ombre", "it":"Nobile Ombroso" },
+            "535": { "en":"Master Moosifer", "fr":"Maître Belzébik", "it":"Basettos maestro" },
+            "536": { "en":"Great Keeper", "fr":"Mastodoré", "it":"Gran custode" },
+            "537": { "en":"Canzar", "fr":"Canzer", "it":"Cancerio" },
+            "538": { "en":"King Sanguini", "fr":"Roi sanguini", "it":"Re Sanguinis" },
+            "539": { "en":"Schleiman Tank", "fr":"Gluanzer", "it":"Tankissimus" },
+            "540": { "en":"Empyrea", "fr":"Oiseau céleste", "it":"Empyrea" },
+            "541": { "en":"Belial", "fr":"Bélial", "it":"Bestiah" },
+            "542": { "en":"Pazuzu", "fr":"Pazuzu", "it":"Rosapiteco" },
+            "543": { "en":"Atlas", "fr":"Atlas", "it":"Atlas" },
+            "544": { "en":"King Hydra", "fr":"Reine hydre", "it":"Idra reale" },
+            "545": { "en":"Bjørn", "fr":"Nhé l'horrignale", "it":"Wasen" },
+            "546": { "en":"Blackmar", "fr":"Diablobscur", "it":"Neromar" },
+            "547": { "en":"Überkilling Machine", "fr":"Mékanocinglé", "it":"Cybercentauro" },
+            "548": { "en":"Dhuran", "fr":"Dhurian", "it":"Duran" },
+            "549": { "en":"Captain Crow", "fr":"Capitaine Crow", "it":"Capitan Crow" },
+            "550": { "en":"Ruin", "fr":"Ruine", "it":"Rovina" },
+            "551": { "en":"Robbin' Ladies", "fr":"Chaperonnes", "it":"Kandar" },
+            "552": { "en":"Dark Robot Slime", "fr":"Mecha-Gluant", "it":"Slamen Robo" },
+            "553": { "en":"Wight Emperor", "fr":"Empereur maudit", "it":"Imperatore Spettro" },
+            "554": { "en":"Drakulord", "fr":"Draculord", "it":"Drakulord" },
+            "555": { "en":"Jungle Guardian", "fr":"Gardien de la Nature", "it":"Guardiabosco" },
+            "556": { "en":"Deep Sea Guardian", "fr":"Ombre des Dieux", "it":"Difensore degli Abissi" },
+            "557": { "en":"Red Flying Dragon", "fr":"Dragon Céleste Rouge", "it":"Viverna Cremisi" },
+            "558": { "en":"Blue Flying Dragon", "fr":"Dragon Céleste Bleu", "it":"Viverna Azzurra" },
+            "559": { "en":"Yellow Flying Dragon", "fr":"Dragon Céleste Jaune", "it":"Viverna Aurea" },
+            "560": { "en":"Δ Hraesvelgr", "fr":"Sombrebuse", "it":"Deltatile" },
+            "561": { "en":"Deepdraco Gilgeesh", "fr":"Gilguish", "it":"Drago dell'abisso" },
+            "562": { "en":"Juliante", "fr":"Mystique Juliante", "it":"Giuliante mistica" },
+            "563": { "en":"Oren Wraithblade", "fr":"Olen", "it":"Oren Lama della Calamità" },
+            "564": { "en":"Zaigas the Fiend", "fr":"Zygas", "it":"Zaigas il Demone" },
+            "565": { "en":"Pusgon", "fr":"Pusgon", "it":"Prusago" },
+            "566": { "en":"Aragne", "fr":"Aragune", "it":"Aracnida l'Enigma" },
+            "567": { "en":"Kukulkannibal", "fr":"Tenma Kuvana", "it":"Kabalna il Divino" },
+            "568": { "en":"Tactician Iddo", "fr":"Stratège Iddo", "it":"Dragottico" },
+            "569": { "en":"Sage Marine", "fr":"Magicienne Marine", "it":"Sciamana Marline" },
+            "570": { "en":"Zexen the Devil", "fr":"Zexen", "it":"Zexen il Diavolo" },
+            "571": { "en":"Dancer Pleshauna", "fr":"Pleciana", "it":"Ballerina Pleshauna" },
+            "572": { "en":"Moonlight General", "fr":"Sabreur du Clair de Lune", "it":"Shogun Lunare" },
+            "573": { "en":"Barkeros", "fr":"Barkeros", "it":"Drago dell'orizzonte" },
+            "574": { "en":"Trauminator", "fr":"Trauminator", "it":"Traumatizzator" },
+            "575": { "en":"Grave Digger", "fr":"Pilleur de Tombes", "it":"Becchione" },
+            "576": { "en":"J3-Rebel Wing", "fr":"Aeroregi", "it":"Ala Ribelle J3" },
+            "577": { "en":"J3-Rebel Marine", "fr":"Subnauregi", "it":"Marine Ribelle J3" },
+            "578": { "en":"J3-Rebel Axel", "fr":"Turboregi", "it":"Asse Ribelle J3" },
+            "579": { "en":"Sancho Zero", "fr":"Sancho-0", "it":"Sancho Zero" },
+            "580": { "en":"Sancho", "fr":"Sancho", "it":"Sancho" },
+            "581": { "en":"Evil Gaia Dragon", "fr":"Δ Dragon de Gaïa", "it":"Δ Drago terrestre" },
+            "582": { "en":"Evil Dragon Zombie", "fr":"Δ Dragon Zombie", "it":"Δ Skeledrago Zombie" },
+            "583": { "en":"Evil Mechan-o'-wyrm", "fr":"Δ Méchadragon", "it":"Δ Mechadrago" },
+            "584": { "en":"Evil Atlas", "fr":"Δ Atlas", "it":"Δ Atlas" },
+            "585": { "en":"Evil Archdemon", "fr":"Δ Archidémon", "it":"Δ Arcidemone" },
+            "586": { "en":"Evil Lleviathan", "fr":"Δ Moby pick", "it":"Δ Baleviatan" },
+            "587": { "en":"Evil Leon Bubro", "fr":"Δ Malionfique", "it":"Δ Leone alato" },
+            "588": { "en":"Boshock", "fr":"Boshock", "it":"Boshock" },
+            "589": { "en":"Bundold", "fr":"Bundold", "it":"Bundold" },
+            "590": { "en":"Azamook", "fr":"Azmack", "it":"Azamook" },
+            "591": { "en":"Itaburu", "fr":"Itabre", "it":"Itaburu" },
+            "592": { "en":"Lunatick Board", "fr":"Mégapode", "it":"Solletinsetto" },
+            "593": { "en":"Crimson Killing Machine", "fr":"Mékanotimbré", "it":"Killer Crimson" },
+            "594": { "en":"Egg-en-ciel", "fr":"Multicoloeuf", "it":"Arcobaluovo" },
+            "595": { "en":"Beaster Egg", "fr":"Démonoeuf", "it":"Soduovo" },
+            "596": { "en":"Eggsalted Leader", "fr":"Légendoeuf", "it":"Allacoque" },
+            "597": { "en":"Phantom Horse", "fr":"Chevatomique", "it":"Fantomonta" },
+            "598": { "en":"Destroyer Dinosaur", "fr":"Drastructeur", "it":"Asciasauro da guerra" },
+            "599": { "en":"Lightmare", "fr":"Pure-corne", "it":"Incuballo" },
+            "600": { "en":"Demon Batboon", "fr":"Primaléfique", "it":"Silvapitabile" },
+            "601": { "en":"Noble Dragon", "fr":"Dragon impérial", "it":"Gigadragone Indaco" },
+            "602": { "en":"Pale Whale", "fr":"Bhaleine", "it":"Balena Ancestrale" },
+            "603": { "en":"Black Flying Dragon", "fr":"Dragon Céleste Noir", "it":"Viverna Oscura" },
+            "604": { "en":"Hell Gladiator", "fr":"Gladiateur Infernal", "it":"Gladiatore Infernale" },
+            "605": { "en":"Dragonlord", "fr":"Lordraco", "it":"Dragonlord" },
+            "606": { "en":"Hargon", "fr":"Kaos", "it":"Hargon" },
+            "607": { "en":"Baramos", "fr":"Baramos", "it":"Padramos" },
+            "608": { "en":"Bishop Ladja", "fr":"Erebos le fou", "it":"Pope Skriterioska" },
+            "609": { "en":"Murdaw", "fr":"Meurtor", "it":"Lacertow" },
+            "610": { "en":"Dhoulmagus", "fr":"Dhoulmagus", "it":"Dhoulmagus" },
+            "611": { "en":"Sir Leopold", "fr":"Mister Léopold", "it":"Sir Leopold" },
+            "612": { "en":"Rhapthorne", "fr":"Rhapthorne", "it":"Rhapthorne" },
+            "613": { "en":"Hammibal", "fr":"Hannimal", "it":"Mannibale" },
+            "614": { "en":"Fowleye", "fr":"Volatilla", "it":"Stregone del male" },
+            "615": { "en":"Excalipurr", "fr":"Charibaldi", "it":"Excalimeow" },
+            "616": { "en":"Devil Chief Jiggis", "fr":"Jiugis", "it":"Ziggy il Malvagio" },
+            "617": { "en":"Tyrant Basagrande", "fr":"Basa", "it":"Tiranno alato" },
+            "618": { "en":"Pusgon Awakened", "fr":"Pusgon Eveillée", "it":"Prusago evoluto" },
+            "619": { "en":"Razerburn", "fr":"Razburn", "it":"Guardiano Lazuvann" },
+            "620": { "en":"Broken King Bermud", "fr":"Roi bermude", "it":"Belmud il Distruttore" },
+            "621": { "en":"Witch Valencia", "fr":"Gretzelle", "it":"Incantatrice Gretel" },
+            "622": { "en":"AU-1000", "fr":"AU-1000", "it":"Traumatizzator aureo" },
+            "623": { "en":"King Healslime", "fr":"Roi médigluant", "it":"Re Dottorslime" },
+            "624": { "en":"Mecha Nochoro Z", "fr":"Nochora Z", "it":"Super Nochoro Z" },
+            "625": { "en":"Gold Nochoro Z", "fr":"Nochora Z d'or", "it":"Nochoro Z Dorato" },
+            "626": { "en":"Platinum Nochoro Z", "fr":"Nochora Z de platine", "it":"Nochoro Z di Platino" },
+            "627": { "en":"J3P-Gold Axel", "fr":"Turboregi d'Or", "it":"Ala Ribelle J3 dorato" },
+            "628": { "en":"J3P-Gold Marine", "fr":"Subnauregi d'Or", "it":"Asse Ribelle J3 dorato" },
+            "629": { "en":"J3P-Gold Wing", "fr":"Aeroregi d'Or", "it":"Marine Ribelle J3 dorato" },
+            "630": { "en":"Lucky Seven 'Oods", "fr":"Les Sept Chaperons", "it":"Kandar il Vichingo" },
+            "631": { "en":"Phoenix", "fr":"Phénix", "it":"Fenice" },
+            "632": { "en":"Platinum King Jewel", "fr":"Bijoux royal de platine", "it":"Platinslime" },
+            "633": { "en":"Void Droid", "fr":"Droïde Arachnoïde", "it":"Arma finale" },
+            "634": { "en":"Ringjara Demon", "fr":"Seigneur Rinjare", "it":"Rinjara il Demone" },
+            "635": { "en":"Devil Dog Brenda", "fr":"Brenda", "it":"Cagnaccia Brenda" },
+            "636": { "en":"Phantom General Fuzma", "fr":"Fuzzuma", "it":"Drago trickster" },
+            "637": { "en":"Devil Dog Belinda", "fr":"Verinda", "it":"Cagnaccia Belinda" },
+            "638": { "en":"Gejura", "fr":"Gejura", "it":"Lord Aracnidor" },
+            "639": { "en":"Gullray Beast", "fr":"Garley", "it":"Spettro Grottesco" },
+            "640": { "en":"Zeldorado", "fr":"Zeldorado", "it":"Zeldorado" },
+            "641": { "en":"Juggerwroth", "fr":"Goliatross", "it":"Juggerbestia" },
+            "642": { "en":"Sagittar", "fr":"Sagitaure", "it":"Sagitta" },
+            "643": { "en":"Liquid Metal Slime King", "fr":"Roi gluant de mercure", "it":"Re Metaliquislime" },
+            "644": { "en":"Hellsguard Veera", "fr":"Veera", "it":"Veera" },
+            "645": { "en":"Rugius", "fr":"Lucius", "it":"Rugius" },
+            "646": { "en":"Dr Snapped", "fr":"Dr Rebelote", "it":"Prof Briskod" },
+            "647": { "en":"Barbarus", "fr":"Barbarus", "it":"Barbarus" },
+            "648": { "en":"Darck", "fr":"Dawk", "it":"Darck" },
+            "649": { "en":"Cobrara", "fr":"Aldalaa", "it":"Aldarahla" },
+            "650": { "en":"Dragonlord", "fr":"Lordragon", "it":"Dragonlord" },
+            "651": { "en":"Malroth", "fr":"Malroth", "it":"Malroth" },
+            "652": { "en":"Zoma", "fr":"Zoma", "it":"Zoma" },
+            "653": { "en":"Death Psaro", "fr":"Psaro", "it":"Psaro" },
+            "654": { "en":"Nimzo", "fr":"Nimzo", "it":"Nimzo" },
+            "655": { "en":"Mortamor", "fr":"Mortamor", "it":"Moltomort" },
+            "656": { "en":"Orgodemir", "fr":"Orgodémir", "it":"Granvert" },
+            "657": { "en":"Rhapthorne", "fr":"Rhapthorne II", "it":"Rhapthorne Ⅱ" },
+            "658": { "en":"Dark Lord Vurato", "fr":"Vladd", "it":"Lord oscuro Valaat" },
+            "659": { "en":"Munchie", "fr":"Munchie", "it":"Munchie" },
+            "660": { "en":"Fluffy", "fr":"Doudouleur", "it":"Ovattino" },
+            "661": { "en":"Scruffy", "fr":"Warubou", "it":"Scruffy" },
+            "662": { "en":"War Goddess Togamihime", "fr":"Princesse des Secrets", "it":"Dea della guerra Toga" },
+            "663": { "en":"Wyrmhole Dragon", "fr":"Dimensaur", "it":"Drago dimensionale" },
+            "664": { "en":"Wulfspade Ace", "fr":"Atoupik", "it":"Lupicche Asso" },
+            "665": { "en":"Emp Windeo", "fr":"Atoukuin", "it":"I. Tigrento" },
+            "666": { "en":"Hawkhart Queen", "fr":"Atoukœur", "it":"Cuordifalco Asso" },
+            "667": { "en":"Emp Freshia", "fr":"Atoushop", "it":"I. Gufiamma" },
+            "668": { "en":"Cluboon Jack", "fr":"Atoutrèfle", "it":"Fiorango Asso" },
+            "669": { "en":"Emp Ackle", "fr":"Atourida", "it":"I. Acquga" },
+            "670": { "en":"Diamagon Ace", "fr":"Atoukaro", "it":"Quadrago Asso" },
+            "671": { "en":"Emp Gaogaya", "fr":"Atoutowa", "it":"I. Terrorso" },
+            "672": { "en":"Ace of Spades", "fr":"As de pique", "it":"Asso di picche" },
+            "673": { "en":"Great Godbird", "fr":"Empyréa", "it":"Terrore alato" },
+            "674": { "en":"Leonyx", "fr":"Lionyx", "it":"Leonex" },
+            "675": { "en":"Rigor Mortex", "fr":"Rigor Mortex", "it":"Rigor Mortex" },
+            "676": { "en":"Beastly Baboorood", "fr":"Seigneur Hyurde", "it":"Re delle Scimmie" },
+            "677": { "en":"Baboodread", "fr":"Bête du Malin", "it":"Babbuincubo" },
+            "678": { "en":"Corvus", "fr":"Corvus", "it":"Corvus" },
+            "679": { "en":"Zumergias", "fr":"Zemergeas", "it":"Mazarugius" },
+            "680": { "en":"Metal Goddess", "fr":"Déesse de Métal", "it":"Divinità Slime" },
+            "681": { "en":"Snapped-off", "fr":"Dr Vilotte", "it":"Briskod corrotto" },
+            "682": { "en":"Wildcard", "fr":"JOKER", "it":"JOKER" },
+            "683": { "en":"Jester", "fr":"JESTER", "it":"JESTER" },
+            "684": { "en":"Equestrion", "fr":"Allusion", "it":"Destriero finale" },
+            "685": { "en":"Ramia", "fr":"Lamia", "it":"Ramia" },
+            "686": { "en":"Lord of the Dragovians", "fr":"Seigneur Dragovien", "it":"Sire Dragoviano" },
+            "687": { "en":"Miraclare", "fr":"Miracla", "it":"Miraclara" },
+            "688": { "en":"Tyrannosaurus Wrecks", "fr":"Tyrannomort", "it":"Tiranosfascia" },
+            "689": { "en":"Numen", "fr":"Numen", "it":"Divino" },
+            "690": { "en":"Greygnarl", "fr":"Grizius", "it":"Dragriphon" },
+            "691": { "en":"Xenlon", "fr":"Xenlon", "it":"Xenlon" },
+            "692": { "en":"Estark", "fr":"Estark", "it":"Estark" },
+            "693": { "en":"Evil Estark", "fr":"Δ Estark", "it":"Δ Estark" },
+            "694": { "en":"Wadatsumi", "fr":"Wadatsumi", "it":"Dio dell'Acqua" },
+            "695": { "en":"Attihocc", "fr":"Yachioko", "it":"Dio della Terra" },
+            "696": { "en":"Hoakari", "fr":"Wakali", "it":"Dio dell'Aria" },
+            "697": { "en":"Nelgel the Netherfiend", "fr":"Nelguel", "it":"Irgel l'inferdemone" },
+            "698": { "en":"Snap-Almty", "fr":"Vilmazer", "it":"Onnipotente Corrotto" },
+            "699": { "en":"Shadroth the Dark Dragon", "fr":"Arkan", "it":"Shadroth" },
+            "700": { "en":"Disasterking", "fr":"Roi de la Calamité", "it":"Re della Calamità" },
+            "701": { "en":"Anlucia the Maluminary", "fr":"Anne-Lucia", "it":"Anlucia Oscura" },
+            "702": { "en":"Lord Draco", "fr":"Super Lordragon", "it":"Dragonlord della morte" },
+            "703": { "en":"Genosidoh", "fr":"Géno-Malroth", "it":"Malroth Genoforme" },
+            "704": { "en":"Asura Zoma", "fr":"Asura-Zoma", "it":"Zoma Asura" },
+            "705": { "en":"Psycho Psaro", "fr":"Psycho-Psaro", "it":"Psycho Psaro" },
+            "706": { "en":"Nameless King of Darkness", "fr":"Dieu Sans-Nom", "it":"Colui Senza Nome" },
+            "707": { "en":"Darth Garma", "fr":"Daskarmat", "it":"Dragone Corrotto" },
+            "708": { "en":"Maldragora, Worldmaker", "fr":"Madesagora", "it":"Madesgora" },
+            "709": { "en":"Timelord Omega Rolex", "fr":"Mad Mortex", "it":"Sovrano Rigor Mortex" },
+            "710": { "en":"Fractos Unfettered", "fr":"Fractos", "it":"Re demone Fractos" },
+            "711": { "en":"Jagarma", "fr":"Tamraksad", "it":"Anima della corruzione" },
+            "712": { "en":"Zenith Dragon", "fr":"Dragon du Zénith", "it":"Drago di Zenithia" },
+            "713": { "en":"Gran Estark", "fr":"Granstark", "it":"Estark supremo" },
+            "714": { "en":"Madul Djinn", "fr":"Malraja", "it":"Dio demone" },
+            "715": { "en":"Psaro", "fr":"Psaro l'exterminateur", "it":"Psaro" },
+            "716": { "en":"Grand Dragon", "fr":"Omnidragon", "it":"Orochi dorato" },
+            "717": { "en":"Nokturnus", "fr":"Nocturnus", "it":"Nokturnus" },
+            "718": { "en":"Royal Flush", "fr":"WORLD", "it":"WORLD" },
+            "719": { "en":"Madul Marid", "fr":"Malrasha", "it":"Apice dem." },
+            "720": { "en":"Brass", "fr":"Papy Brass", "it":"Nonno Brass" },
+            "721": { "en":"Chiu", "fr":"Chiu", "it":"Chiu" },
+            "722": { "en":"Gome-chan", "fr":"Gomé", "it":"Gome" },
+            "723": { "en":"Kill-Vearn", "fr":"Kill-Vearn", "it":"Kill Vearn" },
+            "724": { "en":"Myst-Vearn", "fr":"Myst-Vearn", "it":"Myst Vearn" },
+            "725": { "en":"Vearn", "fr":"Vearn", "it":"Re Vearn" },
+            "726": { "en":"Vearn, the Beholder", "fr":"Vearn le Divin", "it":"Vearn supremo" }
+        };
+    </script>
+</head>
+
+<body>
+    <!-- Lang buttons -->
+    <a href="https://enignmeman.github.io/DQMJ3P-Custom-monster-synthesis/?lang=en"><img height="64px" alt="English" src="https://upload.wikimedia.org/wikipedia/commons/0/0b/English_language.svg"/></a>
+    <a href="https://enignmeman.github.io/DQMJ3P-Custom-monster-synthesis/?lang=fr"><img height="64px" alt="Français" src="https://upload.wikimedia.org/wikipedia/en/c/c3/Flag_of_France.svg"/></a>
+    <a href="https://enignmeman.github.io/DQMJ3P-Custom-monster-synthesis/?lang=it"><img height="64px" alt="Italiano" src="https://upload.wikimedia.org/wikipedia/commons/0/03/Flag_of_Italy.svg"/></a>
+    <!-- General info (todo) -->
+
+    <!-- Synth table -->
+    <table border="1" cellpadding="1" cellspacing="1">
+		<tbody><tr>
+			<td style="background-color: rgb(0, 51, 255); "><span style="color:#ecf0f1;"><strong id="result_column"></strong></span></td>
+			<td colspan="2" rowspan="1" style="background-color: rgb(0, 51, 255); "><span style="color:#ecf0f1;"><strong id="synth_column"></strong></span></td>
+		</tr>
+		<tr>
+			<td ><img height="171" src="./img/294.png" width="355"><br/><p class="294"></p></td>
+			<td ><img height="181" src="./img/009.png" width="477"><br/><p class="009"></p></td>
+			<td ><img height="280" src="./img/651.png" width="349"><br/><p class="651"></p></td>
+		</tr>
+		<tr>
+			<td ><img height="171" src="./img/295.png" width="370"><br/><p class="295"></p></td>
+			<td ><img height="181" src="./img/009.png" width="477"><br/><p class="009"></p></td>
+			<td ><img height="217" src="./img/652.png" width="194"><br/><p class="652"></p></td>
+		</tr>
+		<tr>
+			<td ><img height="154" src="./img/296.png" width="337"><br/><p class="296"></p></td>
+			<td ><img height="181" src="./img/009.png" width="477"><br/><p class="009"></p></td>
+			<td ><img height="270" src="./img/653.png" width="309"><br/><p class="653"></p></td>
+		</tr>
+		<tr>
+			<td colspan="1" rowspan="3" ><img height="234" src="./img/388.png" width="332"><br/><p class="388"></p></td>
+			<td style="background-color: rgb(255, 255, 204); "><img height="240" src="./img/389.png" width="217"><br/><p class="389"></p></td>
+			<td style="background-color: rgb(255, 255, 204); "><img height="210" src="./img/436.png" width="208"><br/><p class="436"></p></td>
+		</tr>
+		<tr>
+			<td style="background-color: rgb(255, 204, 102); "><img height="243" src="./img/390.png" width="246"><br/><p class="390"></p></td>
+			<td style="background-color: rgb(255, 204, 102); "><img height="210" src="./img/436.png" width="208"><br/><p class="436"></p></td>
+		</tr>
+		<tr>
+			<td style="background-color: rgb(102, 204, 255); "><img height="294" src="./img/391.png" width="327"><br/><p class="391"></p></td>
+			<td style="background-color: rgb(102, 204, 255); "><img height="210" src="./img/436.png" width="208"><br/><p class="436"></p></td>
+		</tr>
+		<tr>
+			<td colspan="1" rowspan="3" ><img height="240" src="./img/389.png" width="217"><br/><p class="389"></p></td>
+			<td style="background-color: rgb(102, 51, 255); "><img height="234" src="./img/388.png" width="332"><br/><p class="388"></p></td>
+			<td style="background-color: rgb(102, 51, 255); "><img height="238" src="./img/393.png" width="363"><br/><p class="393"></p></td>
+		</tr>
+		<tr>
+			<td style="background-color: rgb(255, 204, 102); "><img height="243" src="./img/390.png" width="246"><br/><p class="390"></p></td>
+			<td style="background-color: rgb(255, 204, 102); "><img height="238" src="./img/393.png" width="363"><br/><p class="393"></p></td>
+		</tr>
+		<tr>
+			<td style="background-color: rgb(102, 204, 255); "><img height="294" src="./img/391.png" width="327"><br/><p class="391"></p></td>
+			<td style="background-color: rgb(102, 204, 255); "><img height="238" src="./img/393.png" width="363"><br/><p class="393"></p></td>
+		</tr>
+		<tr>
+			<td colspan="1" rowspan="3" ><img height="243" src="./img/390.png" width="246"><br/><p class="390"></p></td>
+			<td style="background-color: rgb(102, 51, 255); "><img height="234" src="./img/388.png" width="332"><br/><p class="388"></p></td>
+			<td style="background-color: rgb(102, 51, 255); "><img height="236" src="./img/456.png" width="320"><br/><p class="456"></p></td>
+		</tr>
+		<tr>
+			<td style="background-color: rgb(255, 255, 204); "><img height="240" src="./img/389.png" width="217"><br/><p class="389"></p></td>
+			<td style="background-color: rgb(255, 255, 204); "><img height="236" src="./img/456.png" width="320"><br/><p class="456"></p></td>
+		</tr>
+		<tr>
+			<td style="background-color: rgb(102, 204, 255); "><img height="294" src="./img/391.png" width="327"><br/><p class="391"></p></td>
+			<td style="background-color: rgb(102, 204, 255); "><img height="236" src="./img/456.png" width="320"><br/><p class="456"></p></td>
+		</tr>
+		<tr>
+			<td colspan="1" rowspan="3" ><img height="294" src="./img/391.png" width="327"><br/><p class="391"></p></td>
+			<td style="background-color: rgb(102, 51, 255); "><img height="234" src="./img/388.png" width="332"><br/><p class="388"></p></td>
+			<td style="background-color: rgb(102, 51, 255); "><img height="284" src="./img/421.png" width="282"><br/><p class="421"></p></td>
+		</tr>
+		<tr>
+			<td style="background-color: rgb(255, 255, 204); "><img height="240" src="./img/389.png" width="217"><br/><p class="389"></p></td>
+			<td style="background-color: rgb(255, 255, 204); "><img height="284" src="./img/421.png" width="282"><br/><p class="421"></p></td>
+		</tr>
+		<tr>
+			<td style="background-color: rgb(255, 204, 102); "><img height="243" src="./img/390.png" width="246"><br/><p class="390"></p></td>
+			<td style="background-color: rgb(255, 204, 102); "><img height="284" src="./img/421.png" width="282"><br/><p class="421"></p></td>
+		</tr>
+		<tr>
+			<td ><img height="174" src="./img/476.png" width="403"><br/><p class="476"></p></td>
+			<td ><img height="181" src="./img/009.png" width="477"><br/><p class="009"></p></td>
+			<td ><img height="327" src="./img/612.png" width="279"><br/><p class="612"></p></td>
+		</tr>
+		<tr>
+			<td ><img height="141" src="./img/478.png" width="146"><br/><p class="478"></p></td>
+			<td ><img height="427" src="./img/626.png" width="411"><br/><p class="626"></p></td>
+			<td ><img height="134" src="./img/383.png" width="146"><br/><p class="383"></p></td>
+		</tr>
+		<tr>
+			<td ><img height="316" src="./img/479.png" width="183"><br/><p class="479"></p></td>
+			<td ><img height="234" src="./img/388.png" width="332"><br/><p class="388"></p></td>
+			<td ><img height="386" src="./img/539.png" width="403"><br/><p class="539"></p></td>
+		</tr>
+		<tr>
+			<td ><img height="357" src="./img/480.png" width="193"><br/><p class="480"></p></td>
+			<td ><img height="234" src="./img/388.png" width="332"><br/><p class="388"></p></td>
+			<td ><img height="437" src="./img/552.png" width="540"><br/><p class="552"></p></td>
+		</tr>
+		<tr>
+			<td colspan="1" rowspan="2" ><img height="311" src="./img/481.png" width="240"><br/><p class="481"></p></td>
+			<td style=" background-color: rgb(0, 204, 204); "><img height="316" src="./img/479.png" width="183"><br/><p class="479"></p></td>
+			<td style=" background-color: rgb(0, 204, 204); "><img height="141" src="./img/478.png" width="146"><br/><p class="478"></p></td>
+		</tr>
+		<tr>
+			<td style=" background-color: rgb(170, 170, 170); "><img height="357" src="./img/480.png" width="193"><br/><p class="480"></p></td>
+			<td style=" background-color: rgb(170, 170, 170); "><img height="141" src="./img/478.png" width="146"><br/><p class="478"></p></td>
+		</tr>
+		<tr>
+			<td colspan="1" rowspan="2" ><img height="426" src="./img/484.png" width="409"><br/><p class="484"></p></td>
+			<td ><img height="435" src="./img/625.png" width="412"><br/><p class="625"></p></td>
+			<td ><img height="196" src="./img/629.png" width="460"><br/><p class="629"></p></td>
+		</tr>
+		<tr>
+			<td ><img height="337" src="./img/628.png" width="373"><br/><p class="628"></p></td>
+			<td ><img height="213" src="./img/627.png" width="144"><br/><p class="627"></p></td>
+		</tr>
+		<tr>
+			<td ><img height="315" src="./img/486.png" width="273"><br/><p class="486"></p></td>
+			<td ><img height="263" src="./img/485.png" width="324"><br/><p class="485"></p></td>
+			<td ><img height="269" src="./img/631.png" width="239"><br/><p class="631"></p></td>
+		</tr>
+		<tr>
+			<td ><img height="324" src="./img/487.png" width="285"><br/><p class="487"></p></td>
+			<td ><img height="286" src="./img/489.png" width="201"><br/><p class="489"></p></td>
+			<td ><img height="269" src="./img/631.png" width="239"><br/><p class="631"></p></td>
+		</tr>
+		<tr>
+			<td colspan="1" rowspan="4" ><img height="286" src="./img/489.png" width="201"><br/><p class="489"></p></td>
+			<td style=" background-color: rgb(102, 51, 255); "><img height="234" src="./img/388.png" width="332"><br/><p class="388"></p></td>
+			<td style=" background-color: rgb(102, 51, 255); "><img height="318" src="./img/458.png" width="329"><br/><p class="458"></p></td>
+		</tr>
+		<tr>
+			<td style=" background-color: rgb(255, 255, 204); "><img height="240" src="./img/389.png" width="217"><br/><p class="389"></p></td>
+			<td style=" background-color: rgb(255, 255, 204); "><img height="318" src="./img/458.png" width="329"><br/><p class="458"></p></td>
+		</tr>
+		<tr>
+			<td style=" background-color: rgb(255, 204, 102); "><img height="243" src="./img/390.png" width="246"><br/><p class="390"></p></td>
+			<td style=" background-color: rgb(255, 204, 102); "><img height="318" src="./img/458.png" width="329"><br/><p class="458"></p></td>
+		</tr>
+		<tr>
+			<td style=" background-color: rgb(102, 204, 255); "><img height="294" src="./img/391.png" width="327"><br/><p class="391"></p></td>
+			<td style=" background-color: rgb(102, 204, 255); "><img height="318" src="./img/458.png" width="329"><br/><p class="458"></p></td>
+		</tr>
+		<tr>
+			<td ><img height="275" src="./img/533.png" width="191"><br/><p class="533"></p></td>
+			<td ><img height="274" src="./img/198.png" width="196"><br/><p class="198"></p></td>
+			<td ><img height="219" src="./img/512.png" width="201"><br/><p class="201"></p></td>
+		</tr>
+		<tr>
+			<td colspan="1" ><img height="386" src="./img/539.png" width="403"><br/><p class="539"></p></td>
+			<td ><img height="316" src="./img/479.png" width="183"><br/><p class="479"></p></td>
+			<td ><img height="437" src="./img/552.png" width="540"><br/><p class="552"></p></td>
+		</tr>
+		<tr>
+			<td colspan="1" rowspan="2" ><img height="493" src="./img/551.png" width="349"><br/><p class="551"></p></td>
+			<td ><img height="291" src="./img/293.png" width="458"><br/><p class="293"></p></td>
+			<td ><img height="358" src="./img/451.png" width="408"><br/><p class="451"></p></td>
+		</tr>
+		<tr>
+			<td ><img height="328" src="./img/562.png" width="242"><br/><p class="562"></p></td>
+			<td ><img height="324" src="./img/487.png" width="285"><br/><p class="487"></p></td>
+		</tr>
+		<tr>
+			<td ><img height="437" src="./img/552.png" width="540"><br/><p class="552"></p></td>
+			<td ><img height="357" src="./img/480.png" width="193"><br/><p class="480"></p></td>
+			<td ><img height="386" src="./img/539.png" width="403"><br/><p class="539"></p></td>
+		</tr>
+		<tr>
+			<td ><img height="196" src="./img/576.png" width="460"><br/><p class="576"></p></td>
+			<td ><img height="196" src="./img/629.png" width="460"><br/><p class="629"></p></td>
+			<td ><img height="132" src="./img/326.png" width="290"><br/><p class="326"></p></td>
+		</tr>
+		<tr>
+			<td ><img height="337" src="./img/577.png" width="372"><br/><p class="577"></p></td>
+			<td ><img height="337" src="./img/628.png" width="373"><br/><p class="628"></p></td>
+			<td ><img height="160" src="./img/212.png" width="177"><br/><p class="212"></p></td>
+		</tr>
+		<tr>
+			<td ><img height="213" src="./img/578.png" width="144"><br/><p class="578"></p></td>
+			<td ><img height="213" src="./img/627.png" width="144"><br/><p class="627"></p></td>
+			<td ><img height="89" src="./img/275.png" width="231"><br/><p class="275"></p></td>
+		</tr>
+		<tr>
+			<td ><img height="327" src="./img/612.png" width="279"><br/><p class="612"></p></td>
+			<td ><img height="416" src="./img/611.png" width="522"><br/><p class="611"></p></td>
+			<td ><img height="164" src="./img/659.png" width="148"><br/><p class="659"></p></td>
+		</tr>
+		<tr>
+			<td colspan="1" rowspan="2" ><img height="462" src="./img/623.png" width="395"><br/><p class="623"></p></td>
+			<td ><img height="186" src="./img/039.png" width="123"><br/><p class="039"></p></td>
+			<td ><img height="395" src="./img/518.png" width="351"><br/><p class="518"></p></td>
+		</tr>
+		<tr>
+			<td ><img height="263" src="./img/485.png" width="324"><br/><p class="485"></p></td>
+			<td ><img height="137" src="./img/722.png" width="173"><br/><p class="722"></p></td>
+		</tr>
+		<tr>
+			<td ><img height="213" src="./img/627.png" width="144"><br/><p class="627"></p></td>
+			<td ><img height="213" src="./img/578.png" width="144"><br/><p class="578"></p></td>
+			<td ><img height="138" src="./img/288.png" width="146"><br/><p class="288"></p></td>
+		</tr>
+		<tr>
+			<td ><img height="337" src="./img/628.png" width="373"><br/><p class="628"></p></td>
+			<td ><img height="337" src="./img/577.png" width="372"><br/><p class="577"></p></td>
+			<td ><img height="157" src="./img/346.png" width="173"><br/><p class="346"></p></td>
+		</tr>
+		<tr>
+			<td ><img height="196" src="./img/629.png" width="460"><br/><p class="629"></p></td>
+			<td ><img height="196" src="./img/576.png" width="460"><br/><p class="576"></p></td>
+			<td ><img height="130" src="./img/444.png" width="178"><br/><p class="444"></p></td>
+		</tr>
+		<tr>
+            <td colspan="1" rowspan="2" ><img height="438" src="./img/642.png" width="508"><br/><p class="642"></p></td>
+			<td ><img height="380" src="./img/593.png" width="369"><br/><p class="593"></p></td>
+			<td ><img height="360" src="./img/633.png" width="555"><br/><p class="633"></p></td>
+		</tr>
+		<tr>
+			<td ><img height="406" src="./img/395.png" width="589"><br/><p class="395"></p></td>
+			<td ><img height="426" src="./img/484.png" width="409"><br/><p class="484"></p></td>
+		</tr>
+		<tr>
+			<td ><img height="314" src="./img/644.png" width="280"><br/><p class="644"></p></td>
+			<td ><img height="435" src="./img/615.png" width="366"><br/><p class="615"></p></td>
+			<td ><img height="171" src="./img/462.png" width="348"><br/><p class="462"></p></td>
+		</tr>
+		<tr>
+			<td ><img height="299" src="./img/645.png" width="439"><br/><p class="645"></p></td>
+			<td ><img height="314" src="./img/644.png" width="280"><br/><p class="644"></p></td>
+			<td ><img height="290" src="./img/684.png" width="168"><br/><p class="684"></p></td>
+		</tr>
+		<tr>
+			<td ><img height="417" src="./img/649.png" width="350"><br/><p class="649"></p></td>
+			<td ><img height="356" src="./img/678.png" width="298"><br/><p class="678"></p></td>
+			<td ><img height="318" src="./img/654.png" width="407"><br/><p class="654"></p></td>
+		</tr>
+		<tr>
+			<td ><img height="298" src="./img/658.png" width="372"><br/><p class="658"></p></td>
+			<td ><img height="477" src="./img/505.png" width="624"><br/><p class="505"></p></td>
+			<td ><img height="280" src="./img/651.png" width="349"><br/><p class="651"></p></td>
+		</tr>
+		<tr>
+			<td colspan="1" rowspan="2" ><img height="395" src="./img/663.png" width="400"><br/><p class="663"></p></td>
+			<td style=" background-color: rgb(204, 255, 255); "><img height="174" src="./img/660.png" width="210"><br/><p class="660"></p></td>
+			<td style=" background-color: rgb(204, 255, 255); "><img height="396" src="./img/532.png" width="310"><br/><p class="532"></p></td>
+		</tr>
+		<tr>
+			<td style=" background-color: rgb(255, 204, 153); "><img height="173" src="./img/661.png" width="190"><br/><p class="661"></p></td>
+			<td style=" background-color: rgb(255, 204, 153); "><img height="396" src="./img/532.png" width="310"><br/><p class="532"></p></td>
+		</tr>
+		<tr>
+			<td colspan="1" rowspan="2" ><img height="290" src="./img/684.png" width="168"><br/><p class="684"></p></td>
+			<td ><img height="272" src="./img/529.png" width="140"><br/><p class="529"></p></td>
+			<td ><img height="272" src="./img/529.png" width="140"><br/><p class="529"></p></td>
+		</tr>
+		<tr>
+			<td ><img height="272" src="./img/529.png" width="140"><br/><p class="529"></p></td>
+			<td ><img height="272" src="./img/529.png" width="140"><br/><p class="529"></p></td>
+		</tr>
+		<tr>
+			<td colspan="1" rowspan="2" ><img height="273" src="./img/689.png" width="254"><br/><p class="689"></p></td>
+			<td ><img height="335" src="./img/656.png" width="358"><br/><p class="358"></p></td>
+			<td ><img height="462" src="./img/623.png" width="395"><br/><p class="395"></p></td>
+		</tr>
+		<tr>
+			<td ><img height="173" src="./img/661.png" width="190"><br/><p class="661"></p></td>
+			<td ><img height="357" src="./img/488.png" width="328"><br/><p class="488"></p></td>
+		</tr>
+		<tr>
+			<td ><img height="361" src="./img/709.png" width="492"><br/><p class="709"></p></td>
+			<td ><img height="356" src="./img/675.png" width="626"><br/><p class="675"></p></td>
+			<td ><img height="298" src="./img/658.png" width="372"><br/><p class="658"></p></td>
+		</tr>
+		<tr>
+			<td ><img height="137" src="./img/722.png" width="173"><br/><p class="722"></p></td>
+			<td ><img height="130" src="./img/444.png" width="178"><br/><p class="444"></p></td>
+			<td ><img height="170" src="./img/596.png" width="201"><br/><p class="596"></p></td>
+		</tr>
+	
+</tbody></table>
+<script>
+    Object.entries(tradTableHeader).forEach(([element, key]) => {
+        console.log(element, key);
+        let headerItem = document.getElementById(element);
+        headerItem.innerText = key[currentLang];
+    });
+    Object.entries(tradTableEntry).forEach(([element, key]) => {
+        console.log(element, key);
+        let tableItems = document.getElementsByClassName(element);
+        for (let id = 0; id < tableItems.length; id++) {
+            tableItems[id].innerText = key[currentLang];
+        }
+    });
+</script>
+</body>

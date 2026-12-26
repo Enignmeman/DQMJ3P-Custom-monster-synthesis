@@ -8,7 +8,9 @@ Unlike cheats and plugins, this patch should work regardless of other mods, like
 
 The list of synthesis recipes added by this mod can be found in [SUMMARY.MD](./SUMMARY.MD).
 
-I didn't use any AI, I went and read through a bunch of hex values of the various game files to guess what they mean to make this patch.
+No AI was used to make this patch.
+
+Monster images credits: Gcoca on [Dragon Quest Fan](https://dragonquest-fan.com/forum/index.php?subjectID=14659)
 
 ### Installation
 
@@ -81,10 +83,12 @@ IDs don't require any particular order.
 Version 0
  - Made listed monsters available through generic synthesis, I don't know how the generic synthesis algorythm works, so expect ridiculous/expensive synthesis recipes to get some monsters.
  - Created somewhat basic documentation regarding the files that were modified.
+
 Version 0.1
  - Monsters on the new list are now available through special synthesis, the corresponding 4-monster synthesis to obtain them is listed too.
    - These 4-monster recipes were made and reviewed with members of the community.
  - Updated documentation with new findings.
+
 Version 0.2
   - Monsters that were previously listed here are now available through special synthesis only, the corresponding special synthesis to obtain them is listed too, in [SUMMARY.MD](./SUMMARY.MD).
    - These special recipes were made and reviewed with members of the community.
